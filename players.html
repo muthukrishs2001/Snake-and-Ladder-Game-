@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake & Ladder — Select Players</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="overall page-center">
+    <div class="glass-panel players-panel">
+      <div class="panel-header">
+        <h2>PLAYER SETUP</h2>
+        <span class="step-tag">2 Players</span>
+      </div>
+
+      <div action="game.html" class="players-form">
+        <!-- Player 1 Input -->
+        <div class="player-setup-card p1-border">
+          <div class="setup-top">
+            <span class="token-dot p1-token">P1</span>
+            <label for="player1Input">Player 1 Name</label>
+            <span class="mini-dice-badge">🎲 P1 Die</span>
+          </div>
+          <input 
+            type="text" 
+            id="player1Input" 
+            class="name-input" 
+            placeholder="Enter Player 1 Name..." 
+            maxlength="14" 
+            required
+          >
+        </div>
+
+        <div class="vs-divider"><span>VS</span></div>
+
+        <!-- Player 2 Input -->
+        <div class="player-setup-card p2-border">
+          <div class="setup-top">
+            <span class="token-dot p2-token">P2</span>
+            <label for="player2Input">Player 2 Name</label>
+            <span class="mini-dice-badge">🎲 P2 Die</span>
+          </div>
+          <input 
+            type="text" 
+            id="player2Input" 
+            class="name-input" 
+            placeholder="Enter Player 2 Name..." 
+            maxlength="14" 
+            required
+          >
+        </div>
+
+        <button type="submit" id="startMatchBtn" class="btn-primary">
+          ENTER GAME BOARD →
+        </button>
+    </div>
+    </div>
+  </div>
+  <script src="./players.js"></script>
+</body>
+</html>

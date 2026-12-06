@@ -1,0 +1,1184 @@
+/* =========================================================
+   SNAKE & LADDER MASTER STYLESHEET (ALL 5 PAGES IN 1 FILE)
+   Breakpoints: Mobile (<600px), Tablet (600-900px), 
+                Laptop (901-1366px), Desktop (>1366px)
+   ========================================================= */
+
+:root {
+  --bg-deep: #0b0f19;
+  --bg-surface: #131a2b;
+  --glass-bg: rgba(23, 32, 54, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-gold: #fbbf24;
+  --accent-emerald: #10b981;
+  --p1-color: #38bdf8;
+  --p1-glow: rgba(56, 189, 248, 0.45);
+  --p2-color: #f43f5e;
+  --p2-glow: rgba(244, 63, 94, 0.45);
+  --tile-light: #1e293b;
+  --tile-dark: #151e30;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+}
+
+/* Top-Level Wrapper */
+.overall {
+  min-height: 100dvh;
+  width: 100%;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(244, 63, 94, 0.14), transparent 40%),
+    linear-gradient(145deg, #090d16 0%, #111827 100%);
+  display: flex;
+  overflow-x: hidden;
+}
+
+.page-center {
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* =========================================================
+   SHARED GLASS PANELS & BUTTONS
+   ========================================================= */
+.glass-panel {
+  width: 100%;
+  max-width: 540px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 28px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+  animation: panelEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes panelEnter {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 15px 24px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(245, 158, 11, 0.5);
+  filter: brightness(1.06);
+}
+
+.btn-primary:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 13px 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.13);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* =========================================================
+   PAGE 1: LOADING PAGE (index.html)
+   ========================================================= */
+.loader-card {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  padding: 36px 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 26px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+}
+
+.loader-emblem {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  font-size: 3rem;
+  margin-bottom: 14px;
+}
+
+.snake-icon {
+  animation: floatIcon 1.8s ease-in-out infinite;
+}
+
+.ladder-icon {
+  animation: floatIcon 1.8s ease-in-out infinite 0.4s;
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.game-brand {
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #38bdf8, #fbbf24, #f43f5e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.loader-sub {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 6px;
+  margin-bottom: 22px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #fbbf24, #10b981);
+  animation: fillLoader 2.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fillLoader {
+  0% { width: 0%; }
+  60% { width: 78%; }
+  100% { width: 100%; }
+}
+
+.skip-link {
+  display: inline-block;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.skip-link:hover {
+  color: var(--accent-gold);
+}
+
+/* =========================================================
+   PAGE 2: START NOW & DETAILS PAGE (start.html)
+   ========================================================= */
+.start-panel {
+  text-align: center;
+}
+
+.badge-pill {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: var(--accent-gold);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-size: 2.1rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.hero-desc {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  margin-bottom: 22px;
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.rule-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.rule-box:hover {
+  transform: translateY(-2px);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.rule-emoji {
+  font-size: 1.35rem;
+}
+
+.rule-box h3 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.rule-box p {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.pulse-btn {
+  animation: subtlePulse 2.2s infinite;
+}
+
+@keyframes subtlePulse {
+  0%, 100% { box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35); }
+  50% { box-shadow: 0 10px 34px rgba(245, 158, 11, 0.65); }
+}
+
+/* =========================================================
+   PAGE 3: PLAYER SELECTION PAGE (players.html)
+   ========================================================= */
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.panel-header h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.back-btn {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.back-btn:hover {
+  color: var(--text-main);
+}
+
+.step-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--accent-gold);
+}
+
+.players-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.player-setup-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1.5px solid var(--glass-border);
+  transition: border-color 0.25s ease, transform 0.2s ease;
+}
+
+.player-setup-card:focus-within {
+  transform: translateY(-2px);
+}
+
+.p1-border:focus-within {
+  border-color: var(--p1-color);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+}
+
+.p2-border:focus-within {
+  border-color: var(--p2-color);
+  box-shadow: 0 0 20px rgba(244, 63, 94, 0.2);
+}
+
+.setup-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.setup-top label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  flex: 1;
+}
+
+.token-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #090d16;
+  flex-shrink: 0;
+}
+
+.p1-token {
+  background: var(--p1-color);
+  box-shadow: 0 0 12px var(--p1-glow);
+}
+
+.p2-token {
+  background: var(--p2-color);
+  color: #fff;
+  box-shadow: 0 0 12px var(--p2-glow);
+}
+
+.mini-dice-badge {
+  font-size: 0.74rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-muted);
+}
+
+.name-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.name-input:focus {
+  border-color: var(--accent-gold);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.vs-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vs-divider span {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: var(--accent-gold);
+}
+
+/* =========================================================
+   PAGE 4: GAME ARENA (game.html) — SPLIT HALF LAYOUT
+   ========================================================= */
+.game-screen {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  padding: 16px 24px;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Left Half: 100-Box Board */
+.board-half {
+  flex: 1 1 55%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board-frame {
+  position: relative;
+  width: min(86dvh, 100%);
+  aspect-ratio: 1 / 1;
+  background: #0f172a;
+  border: 3px solid rgba(251, 191, 36, 0.45);
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.board-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  gap: 2px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.tile {
+  position: relative;
+  background: var(--tile-light);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 3px 4px;
+  font-size: clamp(0.55rem, 1.15vw, 0.82rem);
+  font-weight: 700;
+  color: rgba(248, 250, 252, 0.72);
+  user-select: none;
+  transition: background 0.2s ease;
+}
+
+.tile:nth-child(even) {
+  background: var(--tile-dark);
+}
+
+.tile:hover {
+  background: rgba(251, 191, 36, 0.16);
+}
+
+.win-tile {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.35), rgba(245, 158, 11, 0.2)) !important;
+  color: var(--accent-gold);
+}
+
+.win-tile small {
+  position: absolute;
+  bottom: 2px;
+  right: 3px;
+  font-size: 0.75rem;
+}
+
+.start-tile {
+  background: rgba(16, 185, 129, 0.22) !important;
+  color: var(--accent-emerald);
+}
+
+/* Pawns on Board */
+.token-group {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.board-pawn {
+  width: clamp(10px, 1.6vw, 18px);
+  height: clamp(10px, 1.6vw, 18px);
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: pawnBob 1.6s ease-in-out infinite;
+}
+
+.p1-pawn {
+  background: var(--p1-color);
+  box-shadow: 0 0 10px var(--p1-color);
+}
+
+.p2-pawn {
+  background: var(--p2-color);
+  box-shadow: 0 0 10px var(--p2-color);
+  animation-delay: 0.4s;
+}
+
+@keyframes pawnBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* SVG Overlay for Snakes & Ladders */
+.board-overlay {
+  position: absolute;
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ladder-rail {
+  stroke: #fbbf24;
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.ladder-rung {
+  stroke: #fde68a;
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.snake-body {
+  fill: none;
+  stroke-width: 15;
+  stroke-linecap: round;
+  opacity: 0.88;
+}
+
+.snake-stripe {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 5;
+  stroke-dasharray: 10 14;
+  stroke-linecap: round;
+}
+
+.snake-crimson { stroke: #f43f5e; fill: #f43f5e; }
+.snake-emerald { stroke: #10b981; fill: #10b981; }
+.snake-violet { stroke: #a855f7; fill: #a855f7; }
+.snake-amber { stroke: #f97316; fill: #f97316; }
+
+/* Right Half: Controls Panel */
+.control-half {
+  flex: 1 1 42%;
+  max-width: 440px;
+  height: min(86dvh, 660px);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+/* 1. Turn Banner */
+.turn-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  text-align: center;
+}
+
+.turn-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--p1-color);
+  box-shadow: 0 0 10px var(--p1-color);
+  animation: blinkDot 1.2s infinite;
+}
+
+@keyframes blinkDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.75); }
+}
+
+.turn-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.turn-player-name {
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: var(--text-main);
+  letter-spacing: 0.04em;
+}
+
+/* 2. Player 1 & Player 2 Display Boxes */
+.players-roster {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.roster-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.25s ease;
+}
+
+.roster-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.roster-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tile-score {
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+/* 3. Original Pip Dice & Roll Button */
+.dice-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(11, 15, 25, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dice-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Real 3x3 Pip Grid Dice */
+.dice-box {
+  width: 82px;
+  height: 82px;
+  background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
+  border-radius: 18px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.55),
+    inset 0 -4px 8px rgba(148, 163, 184, 0.55),
+    inset 0 3px 6px #ffffff;
+  transition: transform 0.25s ease;
+}
+
+.dice-box.rolling {
+  animation: diceShake 0.45s ease-in-out infinite;
+}
+
+@keyframes diceShake {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-14deg) scale(1.08); }
+  50% { transform: rotate(14deg) scale(1.08); }
+  75% { transform: rotate(-8deg) scale(1.04); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.pip {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #0f172a;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* Exact Standard Dice Dot Layouts (1 to 6) */
+/* Face 1: Center dot (p5) */
+.dice-box[data-face="1"] .p5 {
+  opacity: 1;
+  transform: scale(1.25);
+  background: #e11d48;
+}
+
+/* Face 2: Top-right (p3), Bottom-left (p7) */
+.dice-box[data-face="2"] .p3,
+.dice-box[data-face="2"] .p7 {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Face 3: Top-right (p3), Center (p5), Bottom-left (p7) */
+.dice-box[data-face="3"] .p3,
+.dice-box[data-face="3"] .p5,
+.dice-box[data-face="3"] .p7 {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Face 4: All 4 corners (p1, p3, p7, p9) */
+.dice-box[data-face="4"] .p1,
+.dice-box[data-face="4"] .p3,
+.dice-box[data-face="4"] .p7,
+.dice-box[data-face="4"] .p9 {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Face 5: All 4 corners + Center (p1, p3, p5, p7, p9) */
+.dice-box[data-face="5"] .p1,
+.dice-box[data-face="5"] .p3,
+.dice-box[data-face="5"] .p5,
+.dice-box[data-face="5"] .p7,
+.dice-box[data-face="5"] .p9 {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Face 6: Left column & Right column (p1, p3, p4, p6, p7, p9) */
+.dice-box[data-face="6"] .p1,
+.dice-box[data-face="6"] .p3,
+.dice-box[data-face="6"] .p4,
+.dice-box[data-face="6"] .p6,
+.dice-box[data-face="6"] .p7,
+.dice-box[data-face="6"] .p9 {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.roll-actions {
+  width: 100%;
+  text-align: center;
+}
+
+.btn-roll {
+  width: 100%;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.38);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-roll:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.55);
+  filter: brightness(1.07);
+}
+
+.btn-roll:active {
+  transform: translateY(2px) scale(0.97);
+}
+
+.status-feed {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  min-height: 1.2em;
+}
+
+/* =========================================================
+   PAGE 5: WIN & LOSE RESULT PAGE (result.html)
+   ========================================================= */
+.result-panel {
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+}
+
+.trophy-wrap {
+  font-size: 3.8rem;
+  margin-bottom: 8px;
+  animation: trophyBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes trophyBounce {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.1) rotate(4deg); }
+}
+
+.victory-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--accent-emerald);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.winner-name {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--accent-gold);
+  letter-spacing: 0.04em;
+}
+
+.winner-headline {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.standings-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.standing-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+}
+
+/* .winner-row {
+  border-color: rgba(251, 191, 36, 0.5);
+  background: rgba(251, 191, 36, 0.12);
+} */
+
+.rank-badge {
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.rank-badge.gold {
+  background: var(--accent-gold);
+  color: #090d16;
+}
+
+.rank-badge.silver {
+  background: rgba(148, 163, 184, 0.25);
+  color: var(--text-main);
+}
+
+.result-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* =========================================================
+   4-DEVICE RESPONSIVE MEDIA QUERIES
+   1. Desktop (> 1366px)
+   2. Laptop (901px - 1366px)
+   3. Tablet (600px - 900px)
+   4. Mobile (< 600px) — Zero Scroll, Compact UI
+   ========================================================= */
+
+/* 1. Large Desktop (> 1366px) */
+@media (min-width: 1367px) {
+  .game-screen {
+    max-width: 1400px;
+    margin: 0 auto;
+    gap: 40px;
+  }
+  .board-frame {
+    width: min(84dvh, 720px);
+  }
+  .control-half {
+    max-width: 480px;
+    padding: 28px;
+  }
+}
+
+/* 2. Laptop (901px to 1366px) */
+@media (min-width: 901px) and (max-width: 1366px) {
+  .game-screen {
+    padding: 14px 20px;
+    gap: 20px;
+  }
+  .board-frame {
+    width: min(88dvh, 560px);
+  }
+  .control-half {
+    height: min(88dvh, 560px);
+  }
+}
+
+/* 3. Tablet (600px to 900px) */
+@media (min-width: 600px) and (max-width: 900px) {
+  .game-screen {
+    flex-direction: column;
+    height: 100dvh;
+    padding: 12px;
+    gap: 12px;
+  }
+  .board-half {
+    flex: 0 0 auto;
+    height: auto;
+  }
+  .board-frame {
+    width: min(58dvh, 460px);
+  }
+  .control-half {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    padding: 14px;
+    gap: 10px;
+  }
+  .players-roster {
+    flex-direction: row;
+  }
+  .roster-card {
+    flex: 1;
+    padding: 8px 10px;
+  }
+  .dice-dock {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 14px;
+  }
+  .dice-box {
+    width: 62px;
+    height: 62px;
+    padding: 9px;
+  }
+  .pip {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* 4. Mobile (< 600px) — Zero Scroll, Crisp 100-Box Board + Side-by-Side Compact Controls */
+@media (max-width: 599px) {
+  .rules-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .glass-panel {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+  .hero-title {
+    font-size: 1.65rem;
+  }
+
+  /* Mobile Game Screen: Strict 100dvh, No Vertical Scroll */
+  .game-screen {
+    flex-direction: column;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    padding: 8px;
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  .board-half {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Crisp 100-box square fitting cleanly above compact controls */
+  .board-frame {
+    width: min(94vw, 55dvh);
+    padding: 4px;
+    border-width: 2px;
+    border-radius: 12px;
+  }
+
+  .board-grid {
+    gap: 1px;
+    border-radius: 8px;
+  }
+
+  .tile {
+    padding: 1px 2px;
+    font-size: 0.52rem;
+    line-height: 1;
+  }
+
+  .win-tile small {
+    font-size: 0.55rem;
+    bottom: 1px;
+    right: 1px;
+  }
+
+  .board-overlay {
+    inset: 4px;
+    width: calc(100% - 8px);
+    height: calc(100% - 8px);
+  }
+
+  .board-pawn {
+    width: 9px;
+    height: 9px;
+    border-width: 1.5px;
+  }
+
+  /* Compact Control Panel Below Board (Zero Scroll) */
+  .control-half {
+    flex: 1 1 auto;
+    width: min(94vw, 55dvh);
+    max-width: 100%;
+    height: auto;
+    padding: 8px 10px;
+    border-radius: 16px;
+    gap: 6px;
+    justify-content: space-evenly;
+  }
+
+  .turn-banner {
+    padding: 6px 10px;
+    border-radius: 10px;
+  }
+
+  .turn-label {
+    font-size: 0.66rem;
+  }
+
+  .turn-player-name {
+    font-size: 0.78rem;
+  }
+
+  /* Player 1 & Player 2 Names Side-by-Side Compactly */
+  .players-roster {
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .roster-card {
+    flex: 1;
+    padding: 6px 8px;
+    border-radius: 10px;
+  }
+
+  .roster-card.active-player {
+    transform: none;
+  }
+
+  .token-dot {
+    width: 20px;
+    height: 20px;
+    font-size: 0.6rem;
+  }
+
+  .roster-name {
+    font-size: 0.74rem;
+    max-width: 65px;
+  }
+
+  .tile-score {
+    font-size: 0.64rem;
+    padding: 2px 5px;
+  }
+
+  /* Compact Original Dice + Roll Button Side-by-Side */
+  .dice-dock {
+    flex-direction: row;
+    padding: 8px 10px;
+    gap: 12px;
+    border-radius: 12px;
+  }
+
+  .dice-box {
+    width: 52px;
+    height: 52px;
+    padding: 7px;
+    border-radius: 12px;
+  }
+
+  .pip {
+    width: 8px;
+    height: 8px;
+  }
+
+  .btn-roll {
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    border-radius: 10px;
+  }
+
+  .status-feed {
+    margin-top: 4px;
+    font-size: 0.68rem;
+  }
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake & Ladder — Victory</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="overall page-center">
+    <div class="glass-panel result-panel">
+      <div class="confetti-dots" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="trophy-wrap">🏆</div>
+      <span class="victory-tag">MATCH COMPLETED</span>
+      
+      <h1 class="winner-name" id="winnerNameText">PLAYER 1</h1>
+      <p class="winner-headline">IS THE GRAND WINNER!</p>
+
+      <div class="standings-box" id="standings-box">
+        <div class="standing-row winner-row">
+          <span class="rank-badge gold">1ST • WIN</span>
+          <strong id="firstPlaceName">Player 1</strong>
+          <span id="winnerTile">-</span>
+        </div>
+        <div class="standing-row" id="standing-row">
+          <span class="rank-badge silver">2ND • LOSE</span>
+          <strong id="secondPlaceName">Player 2</strong>
+          <span id="winnerTile">-</span>
+        </div>
+      </div>
+
+      <div class="result-btns">
+        <button class="btn-primary" id="playAgainBtn">PLAY AGAIN</button>
+        <button class="btn-secondary" id="playerNameBtn">CHANGE PLAYERS</button>
+      </div>
+    </div>
+  </div>
+  <script src="./results.js"></script>
+</body>
+</html>

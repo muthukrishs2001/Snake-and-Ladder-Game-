@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake & Ladder — Arena</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="overall game-screen">
+    
+    <!-- LEFT HALF: 100-BOX BOARD -->
+    <section class="board-half">
+      <div class="board-frame">
+        <div class="board-grid" id="boardGrid">
+          <!-- Row 10: 100 down to 91 -->
+          <div class="tile win-tile" data-tile="100"><span>100</span><small>👑</small></div>
+          <div class="tile" data-tile="99"><span>99</span></div>
+          <div class="tile" data-tile="98"><span>98</span></div>
+          <div class="tile" data-tile="97"><span>97</span></div>
+          <div class="tile" data-tile="96"><span>96</span></div>
+          <div class="tile" data-tile="95"><span>95</span></div>
+          <div class="tile" data-tile="94"><span>94</span></div>
+          <div class="tile" data-tile="93"><span>93</span></div>
+          <div class="tile" data-tile="92"><span>92</span></div>
+          <div class="tile" data-tile="91"><span>91</span></div>
+
+          <!-- Row 9: 81 up to 90 -->
+          <div class="tile" data-tile="81"><span>81</span></div>
+          <div class="tile" data-tile="82"><span>82</span></div>
+          <div class="tile" data-tile="83"><span>83</span></div>
+          <div class="tile" data-tile="84"><span>84</span></div>
+          <div class="tile" data-tile="85"><span>85</span></div>
+          <div class="tile" data-tile="86"><span>86</span></div>
+          <div class="tile" data-tile="87"><span>87</span></div>
+          <div class="tile" data-tile="88"><span>88</span></div>
+          <div class="tile" data-tile="89"><span>89</span></div>
+          <div class="tile" data-tile="90"><span>90</span></div>
+
+          <!-- Row 8: 80 down to 71 -->
+          <div class="tile" data-tile="80"><span>80</span></div>
+          <div class="tile" data-tile="79"><span>79</span></div>
+          <div class="tile" data-tile="78"><span>78</span></div>
+          <div class="tile" data-tile="77"><span>77</span></div>
+          <div class="tile" data-tile="76"><span>76</span></div>
+          <div class="tile" data-tile="75"><span>75</span></div>
+          <div class="tile" data-tile="74"><span>74</span></div>
+          <div class="tile" data-tile="73"><span>73</span></div>
+          <div class="tile" data-tile="72"><span>72</span></div>
+          <div class="tile" data-tile="71"><span>71</span></div>
+
+          <!-- Row 7: 61 up to 70 -->
+          <div class="tile" data-tile="61"><span>61</span></div>
+          <div class="tile" data-tile="62"><span>62</span></div>
+          <div class="tile" data-tile="63"><span>63</span></div>
+          <div class="tile" data-tile="64"><span>64</span></div>
+          <div class="tile" data-tile="65"><span>65</span></div>
+          <div class="tile" data-tile="66"><span>66</span></div>
+          <div class="tile" data-tile="67"><span>67</span></div>
+          <div class="tile" data-tile="68"><span>68</span></div>
+          <div class="tile" data-tile="69"><span>69</span></div>
+          <div class="tile" data-tile="70"><span>70</span></div>
+
+          <!-- Row 6: 60 down to 51 -->
+          <div class="tile" data-tile="60"><span>60</span></div>
+          <div class="tile" data-tile="59"><span>59</span></div>
+          <div class="tile" data-tile="58"><span>58</span></div>
+          <div class="tile" data-tile="57"><span>57</span></div>
+          <div class="tile" data-tile="56"><span>56</span></div>
+          <div class="tile" data-tile="55"><span>55</span></div>
+          <div class="tile" data-tile="54"><span>54</span></div>
+          <div class="tile" data-tile="53"><span>53</span></div>
+          <div class="tile" data-tile="52"><span>52</span></div>
+          <div class="tile" data-tile="51"><span>51</span></div>
+
+          <!-- Row 5: 41 up to 50 -->
+          <div class="tile" data-tile="41"><span>41</span></div>
+          <div class="tile" data-tile="42"><span>42</span></div>
+          <div class="tile" data-tile="43"><span>43</span></div>
+          <div class="tile" data-tile="44"><span>44</span></div>
+          <div class="tile" data-tile="45"><span>45</span></div>
+          <div class="tile" data-tile="46"><span>46</span></div>
+          <div class="tile" data-tile="47"><span>47</span></div>
+          <div class="tile" data-tile="48"><span>48</span></div>
+          <div class="tile" data-tile="49"><span>49</span></div>
+          <div class="tile" data-tile="50"><span>50</span></div>
+
+          <!-- Row 4: 40 down to 31 -->
+          <div class="tile" data-tile="40"><span>40</span></div>
+          <div class="tile" data-tile="39"><span>39</span></div>
+          <div class="tile" data-tile="38"><span>38</span></div>
+          <div class="tile" data-tile="37"><span>37</span></div>
+          <div class="tile" data-tile="36"><span>36</span></div>
+          <div class="tile" data-tile="35"><span>35</span></div>
+          <div class="tile" data-tile="34"><span>34</span></div>
+          <div class="tile" data-tile="33"><span>33</span></div>
+          <div class="tile" data-tile="32"><span>32</span></div>
+          <div class="tile" data-tile="31"><span>31</span></div>
+
+          <!-- Row 3: 21 up to 30 -->
+          <div class="tile" data-tile="21"><span>21</span></div>
+          <div class="tile" data-tile="22"><span>22</span></div>
+          <div class="tile" data-tile="23"><span>23</span></div>
+          <div class="tile" data-tile="24"><span>24</span></div>
+          <div class="tile" data-tile="25"><span>25</span></div>
+          <div class="tile" data-tile="26"><span>26</span></div>
+          <div class="tile" data-tile="27"><span>27</span></div>
+          <div class="tile" data-tile="28"><span>28</span></div>
+          <div class="tile" data-tile="29"><span>29</span></div>
+          <div class="tile" data-tile="30"><span>30</span></div>
+
+          <!-- Row 2: 20 down to 11 -->
+          <div class="tile" data-tile="20"><span>20</span></div>
+          <div class="tile" data-tile="19"><span>19</span></div>
+          <div class="tile" data-tile="18"><span>18</span></div>
+          <div class="tile" data-tile="17"><span>17</span></div>
+          <div class="tile" data-tile="16"><span>16</span></div>
+          <div class="tile" data-tile="15"><span>15</span></div>
+          <div class="tile" data-tile="14"><span>14</span></div>
+          <div class="tile" data-tile="13"><span>13</span></div>
+          <div class="tile" data-tile="12"><span>12</span></div>
+          <div class="tile" data-tile="11"><span>11</span></div>
+
+          <!-- Row 1: 1 up to 10 -->
+          <div class="tile start-tile" data-tile="1">
+            <span>1</span>
+            <div class="token-group">
+              <span class="board-pawn p1-pawn" id="p1Pawn" title="Player 1"></span>
+              <span class="board-pawn p2-pawn" id="p2Pawn" title="Player 2"></span>
+            </div>
+          </div>
+          <div class="tile" data-tile="2"><span>2</span></div>
+          <div class="tile" data-tile="3"><span>3</span></div>
+          <div class="tile" data-tile="4"><span>4</span></div>
+          <div class="tile" data-tile="5"><span>5</span></div>
+          <div class="tile" data-tile="6"><span>6</span></div>
+          <div class="tile" data-tile="7"><span>7</span></div>
+          <div class="tile" data-tile="8"><span>8</span></div>
+          <div class="tile" data-tile="9"><span>9</span></div>
+          <div class="tile" data-tile="10"><span>10</span></div>
+        </div>
+
+        <!-- SVG Snakes & Ladders Overlay -->
+        <svg class="board-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+          <!-- LADDERS (Golden Rungs) -->
+          <!-- Ladder 4 -> 25 -->
+          <g class="ladder-art">
+            <line x1="335" y1="950" x2="435" y2="750" class="ladder-rail"/>
+            <line x1="365" y1="950" x2="465" y2="750" class="ladder-rail"/>
+            <line x1="342" y1="920" x2="372" y2="920" class="ladder-rung"/>
+            <line x1="362" y1="880" x2="392" y2="880" class="ladder-rung"/>
+            <line x1="382" y1="840" x2="412" y2="840" class="ladder-rung"/>
+            <line x1="402" y1="800" x2="432" y2="800" class="ladder-rung"/>
+            <line x1="422" y1="765" x2="452" y2="765" class="ladder-rung"/>
+          </g>
+
+          <!-- Ladder 13 -> 46 -->
+          <g class="ladder-art">
+            <line x1="735" y1="850" x2="535" y2="550" class="ladder-rail"/>
+            <line x1="765" y1="850" x2="565" y2="550" class="ladder-rail"/>
+            <line x1="715" y1="810" x2="745" y2="810" class="ladder-rung"/>
+            <line x1="682" y1="760" x2="712" y2="760" class="ladder-rung"/>
+            <line x1="648" y1="710" x2="678" y2="710" class="ladder-rung"/>
+            <line x1="615" y1="660" x2="645" y2="660" class="ladder-rung"/>
+            <line x1="582" y1="610" x2="612" y2="610" class="ladder-rung"/>
+            <line x1="550" y1="565" x2="580" y2="565" class="ladder-rung"/>
+          </g>
+
+          <!-- Ladder 42 -> 63 -->
+          <g class="ladder-art">
+            <line x1="135" y1="550" x2="235" y2="350" class="ladder-rail"/>
+            <line x1="165" y1="550" x2="265" y2="350" class="ladder-rail"/>
+            <line x1="145" y1="515" x2="175" y2="515" class="ladder-rung"/>
+            <line x1="165" y1="475" x2="195" y2="475" class="ladder-rung"/>
+            <line x1="185" y1="435" x2="215" y2="435" class="ladder-rung"/>
+            <line x1="205" y1="395" x2="235" y2="395" class="ladder-rung"/>
+            <line x1="225" y1="362" x2="255" y2="362" class="ladder-rung"/>
+          </g>
+
+          <!-- Ladder 50 -> 69 -->
+          <g class="ladder-art">
+            <line x1="935" y1="550" x2="835" y2="350" class="ladder-rail"/>
+            <line x1="965" y1="550" x2="865" y2="350" class="ladder-rail"/>
+            <line x1="925" y1="515" x2="955" y2="515" class="ladder-rung"/>
+            <line x1="905" y1="475" x2="935" y2="475" class="ladder-rung"/>
+            <line x1="885" y1="435" x2="915" y2="435" class="ladder-rung"/>
+            <line x1="865" y1="395" x2="895" y2="395" class="ladder-rung"/>
+            <line x1="845" y1="362" x2="875" y2="362" class="ladder-rung"/>
+          </g>
+
+          <!-- Ladder 74 -> 92 -->
+          <g class="ladder-art">
+            <line x1="635" y1="250" x2="835" y2="50" class="ladder-rail"/>
+            <line x1="665" y1="250" x2="865" y2="50" class="ladder-rail"/>
+            <line x1="655" y1="220" x2="685" y2="220" class="ladder-rung"/>
+            <line x1="695" y1="180" x2="725" y2="180" class="ladder-rung"/>
+            <line x1="735" y1="140" x2="765" y2="140" class="ladder-rung"/>
+            <line x1="775" y1="100" x2="805" y2="100" class="ladder-rung"/>
+            <line x1="815" y1="65" x2="845" y2="65" class="ladder-rung"/>
+          </g>
+
+          <!-- SNAKES (Curved Serpents) -->
+          <!-- Snake 98 -> 79 -->
+          <g class="snake-art">
+            <path d="M 250 50 C 330 100, 120 180, 150 250" class="snake-body snake-crimson"/>
+            <path d="M 250 50 C 330 100, 120 180, 150 250" class="snake-stripe"/>
+            <circle cx="250" cy="50" r="18" class="snake-head snake-crimson"/>
+            <circle cx="244" cy="45" r="3.5" fill="#fff"/>
+            <circle cx="256" cy="45" r="3.5" fill="#fff"/>
+          </g>
+
+          <!-- Snake 95 -> 56 -->
+          <g class="snake-art">
+            <path d="M 550 50 C 660 150, 420 260, 520 350 C 610 430, 410 420, 450 450" class="snake-body snake-emerald"/>
+            <path d="M 550 50 C 660 150, 420 260, 520 350 C 610 430, 410 420, 450 450" class="snake-stripe"/>
+            <circle cx="550" cy="50" r="18" class="snake-head snake-emerald"/>
+            <circle cx="544" cy="45" r="3.5" fill="#fff"/>
+            <circle cx="556" cy="45" r="3.5" fill="#fff"/>
+          </g>
+
+          <!-- Snake 62 -> 19 -->
+          <g class="snake-art">
+            <path d="M 150 350 C 60 470, 260 580, 140 700 C 60 780, 180 820, 150 850" class="snake-body snake-violet"/>
+            <path d="M 150 350 C 60 470, 260 580, 140 700 C 60 780, 180 820, 150 850" class="snake-stripe"/>
+            <circle cx="150" cy="350" r="18" class="snake-head snake-violet"/>
+            <circle cx="144" cy="345" r="3.5" fill="#fff"/>
+            <circle cx="156" cy="345" r="3.5" fill="#fff"/>
+          </g>
+
+          <!-- Snake 54 -> 34 -->
+          <g class="snake-art">
+            <path d="M 650 450 C 750 510, 560 590, 650 650" class="snake-body snake-amber"/>
+            <path d="M 650 450 C 750 510, 560 590, 650 650" class="snake-stripe"/>
+            <circle cx="650" cy="450" r="18" class="snake-head snake-amber"/>
+            <circle cx="644" cy="445" r="3.5" fill="#fff"/>
+            <circle cx="656" cy="445" r="3.5" fill="#fff"/>
+          </g>
+
+          <!-- Snake 27 -> 5 -->
+          <g class="snake-art">
+            <path d="M 650 750 C 740 810, 430 880, 450 950" class="snake-body snake-crimson"/>
+            <path d="M 650 750 C 740 810, 430 880, 450 950" class="snake-stripe"/>
+            <circle cx="650" cy="750" r="18" class="snake-head snake-crimson"/>
+            <circle cx="644" cy="745" r="3.5" fill="#fff"/>
+            <circle cx="656" cy="745" r="3.5" fill="#fff"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- RIGHT HALF: TURN INDICATOR + PLAYER NAMES + ORIGINAL DICE + ROLL BUTTON -->
+    <aside class="control-half">
+      
+      <!-- 1. Top: Active Turn Display -->
+      <div class="turn-banner" id="turnBanner">
+        <span class="turn-pulse"></span>
+        <span class="turn-label">CURRENT TURN:</span>
+        <strong class="turn-player-name" id="activeTurnName">-</strong>
+      </div>
+
+      <!-- 2. Middle: Player 1 & Player 2 Name Display Boxes -->
+      <div class="players-roster">
+        <div class="roster-card" id="p1Card">
+          <div class="roster-left">
+            <span class="token-dot p1-token">P1</span>
+            <span class="roster-name" id="p1DisplayName">Player 1</span>
+          </div>
+          <span class="tile-score" id="p1TilePos">Tile: 01</span>
+        </div>
+
+        <div class="roster-card" id="p2Card">
+          <div class="roster-left">
+            <span class="token-dot p2-token">P2</span>
+            <span class="roster-name" id="p2DisplayName">Player 2</span>
+          </div>
+          <span class="tile-score" id="p2TilePos">Tile: 01</span>
+        </div>
+      </div>
+
+      <!-- 3. Bottom: Original Pip Dice + Roll Button -->
+      <div class="dice-dock">
+        <!-- Change data-face="1" to "6" via JS to show exact original pips -->
+        <div class="dice-stage">
+          <div class="dice-box" id="diceCube" data-face="">
+            <span class="pip p1"></span>
+            <span class="pip p2"></span>
+            <span class="pip p3"></span>
+            <span class="pip p4"></span>
+            <span class="pip p5"></span>
+            <span class="pip p6"></span>
+            <span class="pip p7"></span>
+            <span class="pip p8"></span>
+            <span class="pip p9"></span>
+          </div>
+        </div>
+
+        <div class="roll-actions">
+          <button type="button" id="rollBtn" class="btn-roll">
+            🎲 ROLL
+          </button>
+          <p class="status-feed" id="gameStatusText">Ready to roll!</p>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+  <script src="./game.js"></script>
+</body>
+</html>
