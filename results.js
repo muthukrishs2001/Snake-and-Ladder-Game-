@@ -9,26 +9,32 @@ playerNameBtn.addEventListener("click", () => {
     window.location.href = "./players.html";
 });
 
-let receivePlayerFirstWin = localStorage.getItem('firstPlayerWin');
-let receivePlayerSecondWin = localStorage.getItem('secondPlayerWin');
+let receivePlayerFirstWin = localStorage.getItem("firstPlayerWin");
+let receivePlayerSecondWin = localStorage.getItem("secondPlayerWin");
 
 let firstWinner = localStorage.getItem("p1");
 let secondWinner = localStorage.getItem("p2");
 
-if (receivePlayerFirstWin) {
-    let standingBox = document.getElementById("standing-box")
-    let winnerTile = document.getElementById("WinnerTile");
-    let winnerNameText = document.getElementById("winnerNameText");
-    winnerNameText.innerText = firstWinner;
-    winnerTile.innerText = `${receivePlayerFirstWin} 👑`;
-} standingBox.style = "border-color: rgba(251, 191, 36, 0.5); background: rgba(251, 191, 36, 0.12);"
+let winnerNameText = document.getElementById("winnerNameText");
+let firstPlaceName = document.getElementById("firstPlaceName");
+let secondPlaceName = document.getElementById("secondPlaceName");
+let firstTile = document.getElementById("winnerTile");
+let standingBox = document.getElementById("standings-first-win");
 
+if (receivePlayerFirstWin) {
+    winnerNameText.innerText = firstWinner;
+    firstPlaceName.innerText = firstWinner;
+    secondPlaceName.innerText = secondWinner;
+    firstTile.innerText = "👑";
+    standingBox.style.borderColor = "rgba(251, 191, 36, 0.5)";
+    standingBox.style.background = "rgba(251, 191, 36, 0.12)";
+} 
 
 if (receivePlayerSecondWin) {
-    let standingRow = document.getElementById("standing-row");
-    let winnerTile = document.getElementById("WinnerTile");
-    let winnerNameText = document.getElementById("winnerNameText");
     winnerNameText.innerText = secondWinner;
-    winnerTile.innerText = `${receivePlayerSecondWin} 👑`;
-    standingRow.style = "border-color: rgba(251, 191, 36, 0.5);background: rgba(251, 191, 36, 0.12);"
-} 
+    firstPlaceName.innerText = secondWinner;
+    secondPlaceName.innerText = firstWinner;
+    firstTile.innerText = "👑";
+    standingBox.style.borderColor = "rgba(251, 191, 36, 0.5)";
+    standingBox.style.background = "rgba(251, 191, 36, 0.12)";
+}
